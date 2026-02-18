@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Finder - Find Your Dream Job</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">💼 Job Finder</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Job title, keyword..." class="search-input">
+                <input type="text" id="locationInput" placeholder="Location..." class="location-input">
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            <div class="nav-actions">
+                <button id="favoritesBtn" class="favorites-btn">
+                    <span class="bookmark-icon">★</span>
+                    <span id="favCount">0</span>
+                </button>
+                <button id="themeToggle" class="theme-toggle">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <div class="filters-header">
+                <h3>Filters</h3>
+                <button id="clearFilters" class="clear-btn">Clear All</button>
+            </div>
+
+            <div class="filter-group">
+                <h4>Job Type</h4>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="full_time" class="job-type-filter">
+                    <span>Full-time</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="part_time" class="job-type-filter">
+                    <span>Part-time</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="contract" class="job-type-filter">
+                    <span>Contract</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="remote" class="job-type-filter">
+                    <span>Remote</span>
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Category</h4>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="software">Software Development</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="design">Design</option>
+                    <option value="finance">Finance</option>
+                    <option value="healthcare">Healthcare</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Experience Level</h4>
+                <select id="experienceFilter" class="filter-select">
+                    <option value="">All Levels</option>
+                    <option value="entry">Entry</option>
+                    <option value="mid">Mid</option>
+                    <option value="senior">Senior</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Salary Range</h4>
+                <input type="number" id="minSalary" placeholder="Min ($)" class="salary-input">
+                <input type="number" id="maxSalary" placeholder="Max ($)" class="salary-input">
+            </div>
+
+            <div class="filter-group">
+                <h4>Sort By</h4>
+                <select id="sortFilter" class="filter-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="salary_high">Salary: High to Low</option>
+                    <option value="salary_low">Salary: Low to High</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Job Results Section -->
+        <main class="results-section">
+            <div class="results-header">
+                <h2 id="resultsTitle">All Jobs</h2>
+                <p id="resultsCount" class="results-count">Loading...</p>
+            </div>
+
+            <!-- Loading Skeleton -->
+            <div id="loadingSkeletons" class="jobs-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div id="jobsGrid" class="jobs-grid"></div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination">
+                <button id="prevBtn" class="page-btn" disabled>← Previous</button>
+                <span id="pageInfo" class="page-info">Page 1</span>
+                <button id="nextBtn" class="page-btn">Next →</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Saved Jobs</h2>
+            <div id="favoritesGrid" class="jobs-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
